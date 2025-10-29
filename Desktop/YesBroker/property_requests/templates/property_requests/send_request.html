@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block title %}
+Send Request - YesBroker
+{% endblock %}
+
+{% block content %}
+<div class="flex justify-center">
+  <div class="bg-white p-6 rounded shadow max-w-lg w-full">
+    <h2 class="text-xl font-semibold mb-4 text-blue-600">Send Request for "{{ property.title }}"</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% if form.errors %}
+        <div class="mb-3 px-4 py-2 bg-red-50 text-red-700 rounded">
+          {{ form.errors }}
+        </div>
+      {% endif %}
+      <div class="mb-4">
+        {{ form.message|add_class:"w-full border p-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-400" }}
+      </div>
+
+      <!-- Payment button -->
+      <div class="mb-6">
+        <a href="{% url 'property-payment' property.id %}" 
+          class="block w-full text-center bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded py-3 font-semibold hover:scale-105 transition transform duration-300">
+          Pay ₹20 to View Details
+        </a>
+      </div>
+
+      <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition">
+        Send
+      </button>
+      <a href="{% url 'properties-home' %}" class="ml-4 text-gray-600 hover:underline">
+        Cancel
+      </a>
+    </form>
+  </div>
+</div>
+{% endblock %}

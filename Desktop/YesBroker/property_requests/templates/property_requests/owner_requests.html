@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Property Requests - YesBroker{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto my-12 p-6 bg-white shadow rounded">
+  <h1 class="text-2xl font-bold mb-6 text-blue-600">Property Requests</h1>
+  
+  <div class="space-y-4">
+    {% for req in requests %}
+      <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-lg shadow hover:shadow-lg transition border border-blue-200">
+        <p class="mb-1">
+          <strong class="text-blue-700">Property:</strong> 
+          <span class="font-semibold">{{ req.property.title }}</span>
+        </p>
+        <p class="mb-1">
+          <strong class="text-green-700">From:</strong> {{ req.sender.username }}
+        </p>
+        <p class="mb-1">
+          <strong>Message:</strong> {{ req.message|linebreaks }}
+        </p>
+        <p class="mb-1 text-sm text-gray-600">
+          <strong>Date:</strong> {{ req.created_at|date:"M d, Y H:i" }}
+        </p>
+        <p class="mb-1 text-sm text-gray-600">
+          <strong>Status:</strong> 
+          {% if req.approved %}
+            <span class="text-green-600 font-semibold">Approved</span>
+          {% else %}
+            <span class="text-yellow-600 font-semibold">Pending</span>
+          {% endif %}
+        </p>
+        {% if not req.approved %}
+          <a href="{% url 'approve-request' req.id %}" 
+             class="inline-block mt-2 bg-gradient-to-r from-green-400 to-blue-500 text-white px-5 py-2 rounded-lg shadow hover:scale-105 font-bold transition">
+             Approve
+          </a>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="text-gray-600">No pending requests.</p>
+    {% endfor %}
+  </div>
+  
+  <a href="{% url 'properties-home' %}" 
+     class="inline-block mt-8 px-4 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">
+     Back to Listings
+  </a>
+</div>
+{% endblock %}

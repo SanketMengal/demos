@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}RentKrlo{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url("{{ MEDIA_URL }}wholebg.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .brand-text {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-weight: 400;
+      font-size: 1.7rem;
+      letter-spacing: normal;
+      color: #000000;
+    }
+    header, nav {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-transparent">
+  <header class="bg-white shadow">
+    <nav class="container mx-auto flex justify-between items-center py-3 flex-col md:flex-row">
+      <a href="{% url 'properties-home' %}" class="mb-1 md:mb-0">
+        <div style="font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 1.9rem; letter-spacing: 0.05em; color: #111;">
+          RentKrlo
+        </div>
+        <div style="font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 0.85rem; color: #666; margin-top: 0.1rem;">
+          Modern Living, Timeless Value
+        </div>
+      </a>
+      <div class="flex items-center space-x-6">
+        {% if user.is_authenticated %}
+          <span class="flex items-center space-x-2 text-blue-600 font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.5 21v-2a4.5 4.5 0 00-9 0v2" />
+            </svg>
+            <span>{{ user.username }}</span>
+          </span>
+
+          <a href="{% url 'property-owner-requests' %}" class="text-blue-600 hover:underline">View Property Requests</a>
+
+          <a href="{% url 'logout' %}" class="text-gray-600 hover:text-gray-800 hover:scale-110 transition-transform" title="Logout">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+            </svg>
+          </a>
+
+        {% else %}
+          <a href="{% url 'login' %}" class="text-blue-600 hover:underline mr-4">Login</a>
+          <a href="{% url 'register' %}" class="text-blue-600 hover:underline">Register</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mx-auto flex-grow p-6">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer class="bg-white shadow p-4 text-center text-gray-600">
+    &copy; 2025 RentKrlo
+  </footer>
+</body>
+</html>

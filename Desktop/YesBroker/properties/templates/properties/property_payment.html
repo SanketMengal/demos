@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Submit UPI Payment - YesBroker{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow-md">
+  <h2 class="text-xl font-bold mb-2 text-purple-700">Manual UPI Payment for {{ property.title }}</h2>
+  <p class="mb-2">To unlock property details, pay ₹20 via UPI to:</p>
+  <p class="font-mono text-lg text-purple-800">mengalsanket1@okhdfcbank</p>
+
+  {# Optional: show your QR code #}
+  <img src="{{ MEDIA_URL }}my_upi_qr.jpg" class="w-32 h-32 my-2" alt="UPI QR">
+
+  <p class="text-sm mb-4 text-gray-600">
+    After payment, enter your UPI Transaction ID (UTR) below. 
+    Your access will be manually unlocked by admin after verification.
+  </p>
+
+  <form method="post" enctype="multipart/form-data" class="mt-4">
+    {% csrf_token %}
+    <input type="text" name="utr" required placeholder="Enter UPI Transaction ID (UTR)"
+           class="w-full border px-2 py-1 rounded my-2" />
+    <button type="submit" class="w-full px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
+      Submit Payment
+    </button>
+  </form>
+
+  {% if success %}
+    <p class="text-green-600 mt-2">{{ success }}</p>
+  {% elif error %}
+    <p class="text-red-600 mt-2">{{ error }}</p>
+  {% endif %}
+
+  <p class="text-xs mt-4">Contact admin for access or help: mengalsanket1@gmail.com</p>
+</div>
+{% endblock %}

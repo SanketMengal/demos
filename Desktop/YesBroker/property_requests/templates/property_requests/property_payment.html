@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded-lg shadow-md mt-10">
+  <h2 class="text-xl font-bold mb-4 text-purple-700">
+    Manual UPI Payment for "{{ property.title }}"
+  </h2>
+  <p class="mb-2">To unlock property details, pay ₹20 via UPI to:</p>
+  <p class="font-mono text-lg text-purple-800 mb-4">mengalsanket1@okhdfcbank</p>
+
+  <!-- UPI QR Code -->
+  <div class="flex justify-center mb-4">
+    <img src="{{ MEDIA_URL }}my_upi_qr.jpg" alt="UPI QR" class="w-48 h-48 rounded border shadow" />
+  </div>
+  <p class="text-center text-sm text-gray-600 mb-6">
+    After payment, enter your UPI Transaction ID (UTR) below.<br>Your access will be unlocked after admin verification.
+  </p>
+
+  <!-- Show Django messages -->
+  {% if messages %}
+    <div class="mb-4">
+      {% for message in messages %}
+        <div class="{% if message.tags == 'error' %}bg-red-50 text-red-700{% elif message.tags == 'success' %}bg-green-50 text-green-700{% else %}bg-blue-50 text-blue-700{% endif %} rounded px-4 py-2 mb-2">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="utr" required placeholder="Enter UPI Transaction ID (UTR)"
+           class="w-full border px-2 py-2 rounded mb-4" />
+    <button type="submit" class="w-full px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
+      Submit Payment
+    </button>
+  </form>
+
+  <p class="mt-6 text-center text-xs text-gray-500">
+    Contact admin for help: <a href="mailto:mengalsanket1@gmail.com" class="underline">mengalsanket1@gmail.com</a>
+  </p>
+</div>
+{% endblock %}
